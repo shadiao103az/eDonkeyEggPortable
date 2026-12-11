@@ -37,7 +37,7 @@ try {
 
     $bin = Join-Path $root "src\bin\Release\net472"
     $distRoot = Join-Path $root "dist"
-    $dist = Join-Path $distRoot "电驴蛋便携版-2.9-单文件"
+    $dist = Join-Path $distRoot "电驴蛋便携版-3.0-单文件"
     if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }
     New-Item -ItemType Directory -Force $dist | Out-Null
 

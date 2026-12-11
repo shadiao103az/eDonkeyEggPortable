@@ -16,8 +16,8 @@ if ($LASTEXITCODE -ne 0) { throw "构建失败" }
 
 $bin = Join-Path $root "src\bin\Release\net472"
 $distRoot = Join-Path $root "dist"
-$dist = Join-Path $distRoot "电驴蛋便携版-2.9-Win7-Win8.1"
-$zip = Join-Path $distRoot "电驴蛋便携版-2.9-Win7-Win8.1.zip"
+$dist = Join-Path $distRoot "电驴蛋便携版-3.0-Win7-Win8.1"
+$zip = Join-Path $distRoot "电驴蛋便携版-3.0-Win7-Win8.1.zip"
 
 Write-Host "== 收集发布文件 =="
 if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }

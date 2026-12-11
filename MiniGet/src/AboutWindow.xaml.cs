@@ -16,6 +16,22 @@ namespace MiniGet
             RuntimeText.Text = "Windows " + Environment.OSVersion.Version + " · .NET " + Environment.Version + " · 单文件便携版";
         }
 
+        /// <summary>点击“关于”窗口里的 GitHub 链接，用默认浏览器打开仓库主页。</summary>
+        private void OnRepoLinkNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(e.Uri.AbsoluteUri)
+                {
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+            }
+            e.Handled = true;
+        }
+
         private static string AppVersion()
         {
             try
@@ -26,7 +42,7 @@ namespace MiniGet
             catch
             {
             }
-            return "2.9.0";
+            return "3.0.0";
         }
 
         public static void ShowFor(Window owner)

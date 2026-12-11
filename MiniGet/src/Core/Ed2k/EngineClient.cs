@@ -499,7 +499,7 @@ namespace MiniGet.Core.Ed2k
             request.ReadWriteTimeout = timeoutMs;
             request.KeepAlive = false;
             request.Proxy = null;
-            request.UserAgent = "eDonkeyEggPortable/2.9";
+            request.UserAgent = "eDonkeyEggPortable/3.0";
             HttpWebResponse response = null;
             try
             {

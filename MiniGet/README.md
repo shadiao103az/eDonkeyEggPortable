@@ -8,7 +8,7 @@
 
 ## 单文件版
 
-`dist\电驴蛋便携版-2.9-单文件\eDonkeyEggPortable.exe` 是**单文件版**：只有一个 3.6 MB 的 exe，MonoTorrent、ReusableTasks 和随包的 eMule 引擎都嵌在里面，拷到任何目录双击就能用，不需要 DLL，也不需要 `engine\` 文件夹。
+`dist\电驴蛋便携版-3.0-单文件\eDonkeyEggPortable.exe` 是**单文件版**：只有一个 3.6 MB 的 exe，MonoTorrent、ReusableTasks 和随包的 eMule 引擎都嵌在里面，拷到任何目录双击就能用，不需要 DLL，也不需要 `engine\` 文件夹。
 
 - 第一次启动会把内置的 eMule 引擎解压到 `%LOCALAPPDATA%\eDonkeyEggPortable\ed2k\engine`（约 5 MB，之后不再重复解压）。
 - 如果 exe 旁边存在 `engine\` 目录（绿色版），优先用旁边的引擎，方便替换/调试。
@@ -31,7 +31,7 @@ powershell -ExecutionPolicy Bypass -File .\build-single.ps1
 - **不吸血**：上传槽位常开、上下行限速为 0、下载完成后继续做种（eD2k 完成后继续共享），界面里没有“关闭上传”的开关。
 - **完成后计算哈希**：任务下载完成后自动计算整份数据的 **SHA1** 与 **MD5**，点任务行上的「SHA1 / MD5」即可查看并一键复制；结果会缓存，重启后不用重算。eD2k 任务还会额外显示 **MD4（eD2k 哈希）** 并与原始链接比对是否一致。
 - **断点续传 / 状态恢复**：BT 任务关掉程序再打开会自动恢复（含分片位图和哈希结果，不用重新校验整盘）；eD2k 任务由随包的 eMule 引擎自行续传。
-- **「关于」窗口**：点标题栏右上角的 ⓘ 打开，里面有软件名、版本号（2.9.0）、软件说明和制作署名。
+- **「关于」窗口**：点标题栏右上角的 ⓘ 打开，里面有软件名、版本号（3.0.0）、GitHub 链接、软件说明和制作署名。
 - **兼容 Win7 SP1 / Win8.1 / Win10 / Win11**：基于 .NET Framework 4.7.2 + WPF，不需要 .NET Core 或 WinUI 3；Win7 只需已安装 .NET Framework 4.7.2 或更高版本。
 
 ## 关于
@@ -40,7 +40,8 @@ powershell -ExecutionPolicy Bypass -File .\build-single.ps1
 
 「关于」窗口里能看到：
 
-- 软件名 **电驴蛋便携版**（eDonkeyEgg Portable）和版本号 **2.9.0**；
+- 软件名 **电驴蛋便携版**（eDonkeyEgg Portable）和版本号 **3.0.0**；
+- GitHub 项目主页链接（点一下用浏览器打开 https://github.com/shadiao103az/eDonkeyEggPortable ）；
 - 一句话说明与系统要求；
 - 制作署名：本软件由 B 站 UP 主 **沙雕幺零三**（UID:1014355041）和 **BSOD-Winme**（UID:1175873768）使用 DeepSeek Harness 制作；
 - 运行环境与第三方组件许可提示。
@@ -107,8 +108,8 @@ powershell -ExecutionPolicy Bypass -File .\build-single.ps1
 
 ```powershell
 # 在 MiniGet 目录下
-.\build.ps1          # 常规版：exe + DLL + engine 目录，打包到 dist\电驴蛋便携版-2.9-Win7-Win8.1.zip
-.\build-single.ps1   # 单文件版：dist\电驴蛋便携版-2.9-单文件\eDonkeyEggPortable.exe
+.\build.ps1          # 常规版：exe + DLL + engine 目录，打包到 dist\电驴蛋便携版-3.0-Win7-Win8.1.zip
+.\build-single.ps1   # 单文件版：dist\电驴蛋便携版-3.0-单文件\eDonkeyEggPortable.exe
 ```
 
 `build.ps1` 会构建 `src\MiniGet.csproj`（生成的程序叫 `eDonkeyEggPortable.exe`）、收集 `eDonkeyEggPortable.exe` / `MonoTorrent.dll` / `ReusableTasks.dll` / `engine\` 并打包 zip；`build-single.ps1` 先把 `engine\` 压成 zip 一起嵌进 exe，再只放出一个 `eDonkeyEggPortable.exe`。

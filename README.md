@@ -4,7 +4,7 @@
 
 ![主界面](MiniGet/screenshot-empty.png)
 
-> 当前源码版本：**2.9**
+> 当前源码版本：**3.0.0**
 
 ## 功能概览
 
@@ -37,8 +37,8 @@ MiniGet/             目录名保留为 MiniGet，构建脚本与旧链接不受
 
 ```powershell
 cd MiniGet
-powershell -ExecutionPolicy Bypass -File .\build.ps1          # 常规版 → dist\电驴蛋便携版-2.9-Win7-Win8.1.zip
-powershell -ExecutionPolicy Bypass -File .\build-single.ps1   # 单文件版 → dist\电驴蛋便携版-2.9-单文件\eDonkeyEggPortable.exe
+powershell -ExecutionPolicy Bypass -File .\build.ps1          # 常规版 → dist\电驴蛋便携版-3.0-Win7-Win8.1.zip
+powershell -ExecutionPolicy Bypass -File .\build-single.ps1   # 单文件版 → dist\电驴蛋便携版-3.0-单文件\eDonkeyEggPortable.exe
 ```
 
 `build.ps1` 构建 `src\MiniGet.csproj`（生成的程序叫 `eDonkeyEggPortable.exe`），收集 exe、`MonoTorrent.dll`、`ReusableTasks.dll` 和 `engine\` 后打包 zip；`build-single.ps1` 先把 `engine\` 压成 zip 嵌进 exe，只放出一个 `eDonkeyEggPortable.exe`。

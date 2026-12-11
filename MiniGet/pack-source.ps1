@@ -1,11 +1,11 @@
 ﻿$ErrorActionPreference = "Stop"
 
-# 打包 电驴蛋便携版 的源码（不含编译产物），输出到 dist\电驴蛋便携版-2.9-source.zip。
+# 打包 电驴蛋便携版 的源码（不含编译产物），输出到 dist\电驴蛋便携版-3.0-source.zip。
 $root = $PSScriptRoot
 $distRoot = Join-Path $root "dist"
-$sourceZip = Join-Path $distRoot "电驴蛋便携版-2.9-source.zip"
+$sourceZip = Join-Path $distRoot "电驴蛋便携版-3.0-source.zip"
 $stage = Join-Path $root "obj\source"
-$srcRoot = Join-Path $stage "电驴蛋便携版-2.9-source"
+$srcRoot = Join-Path $stage "电驴蛋便携版-3.0-source"
 
 Write-Host "== 打包 电驴蛋便携版 源码 =="
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }

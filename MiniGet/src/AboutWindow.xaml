@@ -30,9 +30,15 @@
                            Foreground="{StaticResource FaintBrush}" HorizontalAlignment="Center" Margin="0,3,0,0" />
                 <Border Background="{StaticResource AccentSoftBrush}" CornerRadius="8" Padding="9,2"
                         HorizontalAlignment="Center" Margin="0,9,0,0">
-                    <TextBlock x:Name="VersionText" Text="版本 2.9.0" FontSize="9.5" FontWeight="SemiBold"
+                    <TextBlock x:Name="VersionText" Text="版本 3.0.0" FontSize="9.5" FontWeight="SemiBold"
                                Foreground="{StaticResource AccentDarkBrush}" />
                 </Border>
+                <TextBlock HorizontalAlignment="Center" Margin="0,7,0,0" FontSize="9.5">
+                    <Hyperlink NavigateUri="https://github.com/shadiao103az/eDonkeyEggPortable"
+                               Foreground="{StaticResource AccentDarkBrush}"
+                               ToolTip="在浏览器中打开 https://github.com/shadiao103az/eDonkeyEggPortable"
+                               RequestNavigate="OnRepoLinkNavigate">GitHub：github.com/shadiao103az/eDonkeyEggPortable</Hyperlink>
+                </TextBlock>
 
                 <Border Background="{StaticResource CanvasBrush}" CornerRadius="10" Padding="12,10" Margin="0,14,0,0">
                     <StackPanel>
