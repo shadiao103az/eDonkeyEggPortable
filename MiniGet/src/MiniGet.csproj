@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>eDonkeyEggPortable</AssemblyName>
+    <RootNamespace>MiniGet</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Version>2.9.0</Version>
+    <FileVersion>2.9.0.0</FileVersion>
+    <AssemblyVersion>2.9.0.0</AssemblyVersion>
+    <Product>电驴蛋便携版</Product>
+    <AssemblyTitle>电驴蛋便携版</AssemblyTitle>
+    <Description>小巧的 BT / 磁力 / eD2k 三合一便携下载工具，单文件运行，不做吸血客户端</Description>
+    <Company>电驴蛋</Company>
+    <Copyright>Copyright © 2026 电驴蛋 · eDonkeyEgg</Copyright>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="All" />
+    <PackageReference Include="MonoTorrent" Version="1.0.17" />
+  </ItemGroup>
+
+  <!-- 单文件版：把 MonoTorrent / ReusableTasks 和 eMule 引擎都嵌进 exe，运行时再解出来。 -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(NuGetPackageRoot)monotorrent\1.0.17\lib\netstandard2.0\MonoTorrent.dll"
+                      LogicalName="eDonkeyEggPortable.Lib.MonoTorrent.dll" />
+    <EmbeddedResource Include="$(NuGetPackageRoot)reusabletasks\1.0.6\lib\netstandard2.0\ReusableTasks.dll"
+                      LogicalName="eDonkeyEggPortable.Lib.ReusableTasks.dll" />
+    <EmbeddedResource Include="engine.zip" Condition="Exists('engine.zip')"
+                      LogicalName="eDonkeyEggPortable.engine.zip" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Windows.Forms" />
+    <Resource Include="app.ico" />
+    <Resource Include="app-icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\engine\**\*.*">
+      <Link>engine\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

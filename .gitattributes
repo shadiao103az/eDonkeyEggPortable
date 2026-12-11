@@ -1,0 +1,8 @@
+* text=auto
+
+*.png binary
+*.ico binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.torrent binary

@@ -1,0 +1,21 @@
+# 构建产物
+bin/
+obj/
+dist/
+*.user
+*.suo
+.vs/
+
+# 便携版 SDK / 本机工具
+.tools/
+
+# 打包中间文件
+engine.zip
+payload.zip
+
+# 运行时数据 / 临时文件
+cryptkey.dat
+clients.met
+dht_nodes.bin
+*.log
+*.tmp
